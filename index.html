@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="icon2.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NACOS Treasure Hunt</title>
+</head>
+
+<body>
+
+  <div class="speed">
+    <button id="increaseSpeed">x1</button>
+  </div>
+
+
+  <div id="controls">
+    <button id="up">↑</button>
+    <button id="down">↓</button>
+  </div>
+  <div id="vignette"></div>
+
+  <div id="splash-screen"
+    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; background: #000; display: flex; justify-content: center; align-items: center; transition: opacity 0.3s ease;">
+    <img src="DF4.png" alt="Logo" style="max-width: 300px; animation: fadeInOut 3s forwards;" />
+  </div>
+
+  <audio id="bgm" src="backGround2.mp3" loop preload="auto"></audio>
+
+  <div id="loading-screen" class="overlay">
+    <img src="dNacos.png" alt="Dfran6 Park Logo" id="loading-logo" />
+    <div class="progress-bar-container">
+      <div id="progress-bar"></div>
+    </div>
+    <p id="loading-percent"
+      style="color: #4CAF50; font-family: monospace; font-size: 1.5rem; margin-top: 5px; font-weight: bold;">0%</p>
+    <p id="loading-text">Loading game assets...</p>
+  </div>
+
+  <div id="start-screen" class="overlay hidden glass-overlay">
+    <img src="dNacos.png" alt="Nacos Logo" style="max-width: 150px;" />
+    <h1 class="game-title">Welcome to Dfran6 Park</h1>
+    <div class="instructions">
+      <p>Explore the park and find all the hidden boxes.</p>
+      <p>Click on a box to reveal a question.</p>
+    </div>
+
+    <div class="user-form">
+      <input type="text" id="username-input" placeholder="Username (Required)" required />
+      <input type="text" id="dept-input" placeholder="Department (Optional)" />
+      <input type="text" id="level-input" placeholder="Level (Optional)" />
+      <p id="form-error" style="color: #ff3333; display: none;">Username is required!</p>
+    </div>
+
+    <button id="begin-btn">Begin Exploration</button>
+    <div class="credits">created by Awulor Chukwudi Francis</div>
+  </div>
+
+  <div id="game-ui" class="hidden">
+    <button id="pause-btn-ui">⏸</button>
+    <canvas id="minimap"></canvas>
+    <div id="top-center-title">Dfran6 PARK</div>
+    <div id="timer">10:00</div>
+
+    <div id="crosshair"></div>
+    <div id="start-mission-text" class="hidden">Find the red boxes!</div>
+    <div id="interaction-prompt" class="hidden">Look closer...</div>
+
+    <div id="target-list-container">
+      <div id="target-list"></div>
+    </div>
+  </div>
+
+  <div id="question-overlay" class="overlay hidden">
+    <div class="question-modal">
+      <h2 id="question-text">Question goes here?</h2>
+      <div id="options-container"></div>
+      <p id="retry-info"></p>
+      <button id="close-question-btn">Close (Try Later)</button>
+    </div>
+  </div>
+
+  <div id="pause-menu" class="overlay hidden glass-overlay">
+    <h2>PAUSED</h2>
+    <div class="pause-instructions" style="max-width: 400px; text-align: left; margin: 20px;">
+      <p><b>How to play:</b></p>
+      <ul>
+        <li>Use the on-screen arrows, or W/A/S/D to move.</li>
+        <li>Click and drag on the screen to look around.</li>
+        <li>Find the red boxes and click them to answer a CS question.</li>
+        <li>You have 3 retries per box!</li>
+      </ul>
+    </div>
+    <button id="resume-btn" style="margin-bottom: 10px;">Resume</button>
+    <button id="teleport-btn">Teleport to Start</button>
+  </div>
+
+  <div id="result-screen" class="overlay hidden glass-overlay">
+    <img src="dNacos.png" alt="Nacos Logo" style="max-width: 150px; margin-bottom: 10px;" />
+    <h2 id="result-title">Game Over</h2>
+    <div id="result-stats"
+      style="text-align: left; background: rgba(0,0,0,0.5); padding: 20px; border-radius: 10px; margin: 20px; width: 300px;">
+      <p><b>Player:</b> <span id="res-name"></span></p>
+      <p><b>Dept/Level:</b> <span id="res-dept"></span></p>
+      <hr style="border-color: #555;">
+      <p><b>Boxes Found:</b> <span id="res-score">0/10</span></p>
+      <p><b>Time Remaining:</b> <span id="res-time">00:00</span></p>
+      <p><b>Total Retries Used:</b> <span id="res-retries">0</span></p>
+      <p><b>Success Rate:</b> <span id="res-rate">0%</span></p>
+    </div>
+    <button id="play-again-btn">Play Again</button>
+  </div>
+  <canvas id="webgl"></canvas>
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
