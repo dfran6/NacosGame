@@ -6,19 +6,18 @@
   <link rel="icon" type="image/png" href="icon2.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NACOS Treasure Hunt</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
 </head>
 
 <body>
 
   <div class="speed">
-    <button id="increaseSpeed">x1</button>
+    <button id="increaseSpeed">x2</button>
   </div>
 
 
-  <div id="controls">
-    <button id="up">↑</button>
-    <button id="down">↓</button>
-  </div>
+  <div id="joystick-zone"></div>
   <div id="vignette"></div>
 
   <div id="splash-screen"
@@ -39,27 +38,31 @@
   </div>
 
   <div id="start-screen" class="overlay hidden glass-overlay">
-    <img src="dNacos.png" alt="Nacos Logo" style="max-width: 150px;" />
-    <h1 class="game-title">Welcome to Dfran6 Park</h1>
+    <img src="dNacos.png" alt="Nacos Logo" style="width: 150px; height: 100px; object-fit: contain;" />
+    <h1 class="game-title">Dfran6 Park</h1>
+    <p class="game-subtitle">A NACOS Computer Science Trivia Hunt</p>
+
     <div class="instructions">
-      <p>Explore the park and find all the hidden boxes.</p>
-      <p>Click on a box to reveal a question.</p>
+      <p>Find hidden red boxes scattered around the park</p>
+      <p>Click a box to answer a CS question</p>
+      <p>Answer all 10 questions correctly to win</p>
+      <p>You have 3 retries per box</p>
     </div>
 
     <div class="user-form">
       <input type="text" id="username-input" placeholder="Username (Required)" required />
       <input type="text" id="dept-input" placeholder="Department (Optional)" />
       <input type="text" id="level-input" placeholder="Level (Optional)" />
-      <p id="form-error" style="color: #ff3333; display: none;">Username is required!</p>
+      <p id="form-error" style="color: #ff3333; font-size:0.8rem; margin:0; display: none;">⚠ Username is required to proceed</p>
     </div>
 
     <button id="begin-btn">Begin Exploration</button>
-    <div class="credits">created by Awulor Chukwudi Francis</div>
+    <div class="credits">Developed by Awulor Chukwudi Francis</div>
   </div>
 
   <div id="game-ui" class="hidden">
-    <button id="pause-btn-ui">⏸</button>
-    <canvas id="minimap"></canvas>
+    <button id="pause-btn-ui" title="Pause Game"><i class="fa-solid fa-pause"></i></button>
+    <button id="mute-btn-ui" title="Toggle Music"><i id="mute-icon" class="fa-solid fa-volume-high"></i></button>
     <div id="top-center-title">Dfran6 PARK</div>
     <div id="timer">10:00</div>
 
@@ -92,8 +95,11 @@
         <li>You have 3 retries per box!</li>
       </ul>
     </div>
-    <button id="resume-btn" style="margin-bottom: 10px;">Resume</button>
-    <button id="teleport-btn">Teleport to Start</button>
+    <div style="display:flex;">
+      <button id="resume-btn" style="margin-bottom: 10px;">Resume</button>
+      <button id="retry-game-btn" style="margin-bottom: 10px;">Retry Game</button>
+      <button id="teleport-btn">Teleport</button>
+    </div>
   </div>
 
   <div id="result-screen" class="overlay hidden glass-overlay">

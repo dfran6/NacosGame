@@ -1,24 +1,40 @@
-# Dfran6 Park
+# Dfran6 Park: NACOS CS Trivia Hunt
 
-**Dfran6 Park** is an interactive, browser-based 3D exploration and trivia game. Players navigate a lush 3D park environment to find hidden objects (red boxes), answer Computer Science questions, and race against the clock! 
+**Dfran6 Park** is an interactive, browser-based 3D exploration and trivia game. Originally a peaceful park simulation, it has been transformed into a fast-paced challenge where players must navigate a lush environment to find hidden objects, solve Computer Science trivia, and race against the clock!
 
 Created by **Awulor Chukwudi Francis**.
 
-## Features
-- **3D Environment:** Fully interactive park built with Three.js.
-- **Glassmorphism UI:** Modern, sleek interface with a responsive design for both desktop and mobile.
-- **Trivia Challenge:** Find hidden boxes and answer technical questions correctly to score points.
-- **Player Stats:** Captures user registration (Name, Department, Level) and displays a comprehensive success rate and time elapsed at the end.
-- **Dynamic Controls:** Full mouse/keyboard support for desktop and optimized touch controls/joysticks for mobile.
-- **Teleportation & Speed:** Built-in tools to help players explore faster or recover if they get stuck.
+---
 
-## Tech Stack
-- **Frontend:** HTML5, Vanilla CSS, Vanilla JavaScript
-- **3D Graphics:** [Three.js](https://threejs.org/)
-- **Animation:** [GSAP](https://gsap.com/)
+## 🚀 Recent Major Updates
+We recently overhauled the entire experience to shift from a static 3D scene to a fully gamified experience. Key improvements include:
+- **Gamification**: Added a "Hidden Object" system combined with CS trivia to provide educational value and engagement.
+- **Mobile-First Navigation**: Replaced clunky button controls with a smooth **Analog Virtual Joystick** and "tank-style" rotation for a premium mobile experience.
+- **Visual Excellence**: Implemented a **Glassmorphism UI** system and integrated **Font Awesome 6** for a sleek, modern, and professional aesthetic.
+- **Performance Optimization**: Developed a custom **Synthesized Audio System** using the Web Audio API, providing rich ambient sounds and SFX without the heavy bandwidth cost of traditional audio files.
+
+## ✨ Key Features
+- **3D Environment:** Fully interactive park built with Three.js, featuring optimized GLTF assets and real-time lighting.
+- **Trivia Challenge:** Find 10 hidden red boxes scattered throughout the park. Each box triggers a technical question from a pool of 40+ Computer Science topics.
+- **Dynamic Controls:** 
+  - **Desktop:** Full mouse/keyboard support with head-bobbing animations.
+  - **Mobile:** Intuitive virtual joystick (powered by Nipple.js) that handles both movement and camera rotation.
+- **Glassmorphism UI:** Modern, translucent interface that is fully responsive across all device sizes.
+- **Audio System:** Real-time synthesized ambient park sounds, footsteps, and interaction SFX (Mute/Unmute supported).
+- **Player Stats:** Captures user registration data and provides a detailed success rate and time elapsed summary upon completion.
+
+## 🛠️ Tech Stack
+- **Engine:** [Three.js](https://threejs.org/) (3D Graphics)
+- **Animation:** [GSAP](https://gsap.com/) (UI & Camera Transitions)
+- **Controls:** [Nipple.js](https://yoannmoinet.github.io/nipplejs/) (Virtual Joystick)
+- **Icons:** [Font Awesome 6](https://fontawesome.com/)
 - **Build Tool:** Vite
+- **Logic:** Vanilla JavaScript & Web Audio API
+- **Styling:** Vanilla CSS (Glassmorphism & Flexbox/Grid)
 
-## Getting Started (Local Development)
+---
+
+## 🛠️ Getting Started (Local Development)
 To run this project locally on your machine:
 1. Ensure you have [Node.js](https://nodejs.org/) installed.
 2. Clone or download this repository.
@@ -32,27 +48,10 @@ To run this project locally on your machine:
    ```
 5. Open the provided `localhost` link in your browser.
 
-## Deployment (Netlify)
-This project is optimized to be hosted on **Netlify**. 
-1. Push your code to a GitHub/GitLab repository.
-2. Connect the repository to Netlify.
-3. Set the build settings as follows:
-   - **Build Command:** `npm run build`
-   - **Publish directory:** `dist`
-4. Deploy!
+## 🌐 Deployment (Netlify)
 
-### Future: Hosting Assets on Cloudflare S3 (R2)
-3D models (`.gltf`, `.bin`, textures) and audio files can be heavy. To save bandwidth and improve load times, you can easily migrate the game assets to a Cloudflare R2 (S3-compatible) bucket in the future.
-
-**Steps to migrate assets:**
-1. Upload your heavy assets (e.g., `nacos.gltf`, `.mp3` files, images) to your Cloudflare bucket.
-2. Ensure the bucket is public or set up a custom domain with proper CORS headers allowing `GET` requests from your Netlify domain.
-3. In `main.js`, update the `GLTFLoader` path from a local string to your new bucket URL:
-   ```javascript
-   // Change this:
-   loader.load("gltf/nacos.gltf", ...);
-
-   // To this:
-   loader.load("https://your-bucket-domain.com/gltf/nacos.gltf", ...);
-   ```
-4. Update any audio or image sources in `index.html` or `audioSystem.js` to point to the new bucket URLs.
+### 📦Hosting Assets on Cloudflare S3 (R2)
+To further improve load times, game assets can be migrated to a Cloudflare R2 bucket.
+1. Upload heavy assets (`.gltf`, `.mp3`, images) to your Cloudflare bucket.
+2. Set up CORS headers allowing `GET` requests from your domain.
+3. In `main.js`, update the asset paths to your bucket URLs.

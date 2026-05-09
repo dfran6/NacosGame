@@ -297,6 +297,22 @@ document.getElementById("pause-btn-ui").addEventListener("click", () => {
   togglePause();
 });
 
+// Mute / Unmute
+let isMuted = false;
+document.getElementById("mute-btn-ui").addEventListener("click", () => {
+  isMuted = !isMuted;
+  if (bgm) bgm.muted = isMuted;
+  const muteIcon = document.getElementById("mute-icon");
+  if (isMuted) {
+    muteIcon.classList.remove("fa-volume-high");
+    muteIcon.classList.add("fa-volume-xmark");
+  } else {
+    muteIcon.classList.remove("fa-volume-xmark");
+    muteIcon.classList.add("fa-volume-high");
+  }
+  playClick();
+});
+
 function togglePause() {
   if (gameState === "PLAYING") {
     gameState = "PAUSE";
@@ -313,6 +329,11 @@ function togglePause() {
 }
 
 document.getElementById("resume-btn").addEventListener("click", togglePause);
+
+document.getElementById("retry-game-btn").addEventListener("click", () => {
+  pauseMenu.classList.add("hidden");
+  resetGame();
+});
 
 document.getElementById("teleport-btn").addEventListener("click", () => {
   camera.position.set(129.519, baseCameraY, 215.242);
@@ -503,26 +524,7 @@ window.addEventListener("touchstart", (e) => {
   }
 });
 
-const minimapCanvas = document.getElementById("minimap");
-const mmCtx = minimapCanvas ? minimapCanvas.getContext("2d") : null;
-function drawMinimap() {
-  if (!mmCtx) return;
-  mmCtx.clearRect(0, 0, minimapCanvas.width, minimapCanvas.height);
-  mmCtx.fillStyle = "rgba(0, 255, 0, 0.8)";
-  mmCtx.beginPath();
-  const mx = minimapCanvas.width / 2 + (camera.position.x / 5);
-  const my = minimapCanvas.height / 2 + (camera.position.z / 5);
-  mmCtx.arc(mx, my, 4, 0, Math.PI * 2);
-  mmCtx.fill();
-  
-  mmCtx.strokeStyle = "white";
-  mmCtx.beginPath();
-  mmCtx.moveTo(mx, my);
-  const dir = new THREE.Vector3();
-  camera.getWorldDirection(dir);
-  mmCtx.lineTo(mx + dir.x * 10, my + dir.z * 10);
-  mmCtx.stroke();
-}
+
 
 const animate = () => {
   requestAnimationFrame(animate);
@@ -580,7 +582,7 @@ const animate = () => {
       interactionPrompt.classList.add("hidden");
     }
     
-    drawMinimap();
+
   }
 
   renderer.render(scene, camera);

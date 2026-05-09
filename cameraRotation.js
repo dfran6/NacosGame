@@ -1,8 +1,8 @@
 import * as THREE from "three";
 let camera;
 const keys = {};
-let moveForward;
-let moveBackward;
+let joystickForward = 0;
+let joystickRight = 0;
 let movementSpeed;
 let raycaster;
 let collisionObjects;
@@ -72,6 +72,9 @@ export function cameraRotation(cam, ray, CollisionObjects, Speed) {
 
   // Touch event handlers
   const onTouchStart = (event) => {
+    // Ignore touch start if it's on the joystick zone
+    if (event.target.id === 'joystick-zone' || event.target.closest('#joystick-zone')) return;
+    
     isTouching = true;
     // Record initial touch position
     touchStartPosition.x = event.touches[0].clientX;
@@ -116,6 +119,32 @@ export function cameraRotation(cam, ray, CollisionObjects, Speed) {
   document.addEventListener("touchmove", onTouchMove, false);
   document.addEventListener("touchend", onTouchEnd, false);
 
+  // Initialize Joystick
+  const joystickZone = document.getElementById('joystick-zone');
+  if (joystickZone && typeof nipplejs !== 'undefined') {
+    const joystick = nipplejs.create({
+      zone: joystickZone,
+      mode: 'static',
+      position: { right: '75px', bottom: '75px' },
+      color: 'white',
+      size: 120
+    });
+
+    joystick.on('move', (evt, data) => {
+      if (data.vector) {
+        joystickForward = data.vector.y;
+        joystickRight = data.vector.x;
+        walking = true;
+      }
+    });
+
+    joystick.on('end', () => {
+      joystickForward = 0;
+      joystickRight = 0;
+      walking = false;
+    });
+  }
+
   // Movement variables
   movementSpeed = Speed;
 }
@@ -133,7 +162,12 @@ const onKeyDown = (event) => {
 
 const onKeyUp = (event) => {
   keys[event.code] = false;
-  walking = false;
+  // Check if any movement keys are still pressed or joystick is active
+  const anyKeyPressed = keys["KeyW"] || keys["KeyS"] || keys["KeyA"] || keys["KeyD"] || 
+                       keys["ArrowUp"] || keys["ArrowDown"] || keys["ArrowLeft"] || keys["ArrowRight"];
+  if (!anyKeyPressed && joystickForward === 0 && joystickRight === 0) {
+    walking = false;
+  }
 };
 
 // Enhanced collision detection with multiple raycasts
@@ -171,27 +205,6 @@ function clickDetector(event) {
   clickRaycaster.setFromCamera(mouse, camera);
 }
 
-// touch & mouse
-
-const upBtn = document.getElementById("up");
-const downBtn = document.getElementById("down");
-
-if (upBtn) {
-  upBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveForward = true; walking = true; });
-  upBtn.addEventListener("touchend", (e) => { e.preventDefault(); moveForward = false; walking = false; });
-  upBtn.addEventListener("mousedown", (e) => { e.preventDefault(); moveForward = true; walking = true; });
-  upBtn.addEventListener("mouseup", (e) => { e.preventDefault(); moveForward = false; walking = false; });
-  upBtn.addEventListener("mouseleave", (e) => { moveForward = false; walking = false; });
-}
-
-if (downBtn) {
-  downBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveBackward = true; walking = true; });
-  downBtn.addEventListener("touchend", (e) => { e.preventDefault(); moveBackward = false; walking = false; });
-  downBtn.addEventListener("mousedown", (e) => { e.preventDefault(); moveBackward = true; walking = true; });
-  downBtn.addEventListener("mouseup", (e) => { e.preventDefault(); moveBackward = false; walking = false; });
-  downBtn.addEventListener("mouseleave", (e) => { moveBackward = false; walking = false; });
-}
-
 // Add event listeners for keyboard
 document.addEventListener("keydown", onKeyDown, false);
 document.addEventListener("keyup", onKeyUp, false);
@@ -202,7 +215,7 @@ const targetPosition = new THREE.Vector3();
 const forward = new THREE.Vector3();
 const right = new THREE.Vector3();
 
-// Update movement based on keyboard inputs
+// Update movement based on inputs
 export const updateMovement = () => {
   targetPosition.copy(camera.position);
 
@@ -219,36 +232,46 @@ export const updateMovement = () => {
 
   const tempDirection = new THREE.Vector3();
 
-  // Forward movement (W / ArrowUp)
-  if (keys["ArrowUp"] || keys["KeyW"] || moveForward) {
+  // Keyboard Movement
+  if (keys["ArrowUp"] || keys["KeyW"]) {
     tempDirection.copy(forward);
     if (!checkCollisions(tempDirection)) {
       targetPosition.addScaledVector(forward, movementSpeed);
     }
   }
-
-  // Backward movement (S / ArrowDown)
-  if (keys["ArrowDown"] || keys["KeyS"] || moveBackward) {
+  if (keys["ArrowDown"] || keys["KeyS"]) {
     tempDirection.copy(forward).multiplyScalar(-1);
     if (!checkCollisions(tempDirection)) {
       targetPosition.addScaledVector(forward, -movementSpeed);
     }
   }
-
-  // Left movement (A / ArrowLeft)
   if (keys["ArrowLeft"] || keys["KeyA"]) {
     tempDirection.copy(right).multiplyScalar(-1);
     if (!checkCollisions(tempDirection)) {
       targetPosition.addScaledVector(right, -movementSpeed);
     }
   }
-
-  // Right movement (D / ArrowRight)
   if (keys["ArrowRight"] || keys["KeyD"]) {
     tempDirection.copy(right);
     if (!checkCollisions(tempDirection)) {
       targetPosition.addScaledVector(right, movementSpeed);
     }
+  }
+
+  // Joystick Movement
+  if (joystickForward !== 0 || joystickRight !== 0) {
+    // Forward/Backward
+    tempDirection.copy(forward).multiplyScalar(joystickForward);
+    if (!checkCollisions(tempDirection)) {
+        targetPosition.addScaledVector(forward, movementSpeed * joystickForward);
+    }
+    
+    // Rotation (Left/Right)
+    const rotationSpeed = 0.03;
+    const euler = new THREE.Euler(0, 0, 0, "YXZ");
+    euler.setFromQuaternion(camera.quaternion);
+    euler.y -= joystickRight * rotationSpeed;
+    camera.quaternion.setFromEuler(euler);
   }
 
   // Smoothly move camera towards target position
